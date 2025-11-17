@@ -132,8 +132,9 @@ def reveal(i, j):
             if showGrid[i+1][j+1] == "-":
                 reveal(i+1, j+1)
     else:
-        showGrid[i][j] = str(grid[i][j])
-        safeLeft -= 1
+        if showGrid[i][j] == "-":
+            showGrid[i][j] = str(grid[i][j])
+            safeLeft -= 1
     
     if safeLeft == 0:
         print("You Win!")
@@ -146,11 +147,11 @@ while running == True:
     #show grid
     print(f"Mines Left: {minesLeft}     Safe Tiles Left: {safeLeft}")
     if diff==0:
-        print("1  2  3  4  5  6  7  8")
+        print("0  1  2  3  4  5  6  7  8")
     elif diff==1:
-        print("1  2  3  4  5  6  7  8  9  10 11 12 13 14 15")
+        print("0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15")
     else:
-        print("1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29")
+        print("0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29")
     for i in range (iSize[diff]):
         toPrint = ""
         for j in range (jSize[diff]):
@@ -167,7 +168,7 @@ while running == True:
         if showGrid[int(cmd[2])][int(cmd[1])] == "F":
             showGrid[int(cmd[2])][int(cmd[1])] = "-"
             minesLeft += 1
-        else:
+        elif showGrid[int(cmd[2])][int(cmd[1])] == "-":
             showGrid[int(cmd[2])][int(cmd[1])] = "F"
             minesLeft -= 1
     elif cmd[0] == "r":
